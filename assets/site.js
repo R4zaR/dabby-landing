@@ -18,19 +18,35 @@ function home() {
   $('#film').volume = .3
 }
 
+function waitlist(server) {
+  const form = $('#waitlist'), note = $('#wl-note'), button = $('#waitlist button')
+  form.hidden = false
+  form.onsubmit = async e => {
+    e.preventDefault()
+    button.disabled = true
+    try {
+      const res = await fetch(`${server}/api/waitlist`, { method: 'POST', body: JSON.stringify({ email: form.email.value }) })
+      const { error } = await res.json()
+      if (error) { note.textContent = error; return }
+      form.classList.add('joined')
+      note.textContent = 'You’re on the list. We’ll email you when it’s ready.'
+    } catch {
+      note.textContent = 'That didn’t go through. Please check your connection and try again.'
+    } finally { button.disabled = false }
+  }
+}
+
 function buying() {
-  // Preview copies of the site use the test version of the app
+  // Preview copies of the site use the test version of the app. Add ?sale to one to see the Buy button.
   const live = location.hostname.endsWith('getdabby.app')
   const app = live ? 'https://app.getdabby.app' : 'https://test.dabby-app.pages.dev'
   const buy = $('#buy'), owned = $('#owned')
-  if (live && !IPHONE_ON_SALE) {
-    buy.textContent = 'Email me when it’s ready'
-    buy.href = 'mailto:razapps.support@gmail.com?subject=Tell%20me%20when%20Dabby%20for%20iPhone%20is%20ready'
-    $('#buy-note').textContent = 'iPhone sales open soon.'
-    owned.hidden = true
-  } else {
+  if (IPHONE_ON_SALE || (!live && new URLSearchParams(location.search).has('sale'))) {
     buy.href = `${app}/?buy=1`
     owned.href = `${app}/?signin=1`
+  } else {
+    buy.hidden = owned.hidden = $('#buy-note').hidden = true
+    waitlist(live ? 'https://dabby-app.pages.dev' : app)
   }
 
   const tabs = $$('.tabs button')

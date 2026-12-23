@@ -157,6 +157,12 @@ h1 span+span i{animation-delay:.12s}
 .price{font:700 clamp(64px,8vw,108px)/1 var(--display);letter-spacing:-.05em}
 .once{margin-top:12px;font-size:19px}
 .offer ul{list-style:none;padding:0;margin:24px 0 28px}.offer li{padding:12px 0;border-top:1px solid var(--line)}
+.btn[hidden],.owned[hidden]{display:none}
+#waitlist label{display:block;font-weight:700}
+#waitlist input{width:100%;height:54px;margin:12px 0;padding:0 20px;border:2px solid #6b6b6b;border-radius:27px;background:#1c1c1c;color:#fff;font:inherit;font-size:17px}
+#waitlist input::placeholder{color:#a3a3a3}
+#waitlist button{border:0;font-family:inherit;font-size:inherit;cursor:pointer}#waitlist button:disabled{opacity:.6}
+#waitlist.joined label,#waitlist.joined input,#waitlist.joined button{display:none}#waitlist.joined .note{font-size:19px;font-weight:700;color:#fff}
 .offer .note{margin-top:14px}.owned{display:inline-block;padding:12px 0;font-weight:700}
 .how{list-style:none;padding:0;display:grid;gap:16px;align-content:space-between}
 .how li{display:grid;grid-template-columns:200px minmax(0,1fr);column-gap:26px;align-content:center;align-items:end}

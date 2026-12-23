@@ -233,6 +233,12 @@
           <li><b>3-day</b> refund policy</li>
           <li>Installs from Safari, not the App Store</li>
         </ul>
+        <form id="waitlist" hidden>
+          <label for="wl-email">iPhone sales open soon. Want an email when they do?</label>
+          <input id="wl-email" name="email" type="email" autocomplete="email" placeholder="you@example.com" required maxlength="254" />
+          <button class="btn wide">Email me when it’s ready</button>
+          <p class="note" id="wl-note" role="status">We’ll only use it for this. <a href="/privacy/">Privacy</a></p>
+        </form>
         <a class="btn wide" id="buy" href="/contact/">Buy for iPhone</a>
         <p class="note" id="buy-note">Secure payment by Stripe. By buying you agree to the <a href="/terms/">terms</a>.</p>
         <a class="owned" id="owned" href="/contact/">I already bought it</a>
