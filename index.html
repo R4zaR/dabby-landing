@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+  <!-- When site.js, site.css or app-ui.css change, raise ?v= on every page so browsers don't use an old copy -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-B50S4ZL81D"></script>
   <script>
     window.dataLayer = window.dataLayer || [];
@@ -25,8 +26,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400..800&family=Space+Grotesk:wght@700&display=swap" />
-  <link rel="stylesheet" href="/assets/app-ui.css" />
-  <link rel="stylesheet" href="/assets/site.css" />
+  <link rel="stylesheet" href="/assets/app-ui.css?v=2" />
+  <link rel="stylesheet" href="/assets/site.css?v=2" />
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -38,7 +39,7 @@
     "url": "https://getdabby.app/"
   }
   </script>
-  <script src="/assets/site.js" defer></script>
+  <script src="/assets/site.js?v=2" defer></script>
 </head>
 <body>
 
