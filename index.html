@@ -24,7 +24,8 @@
   <link rel="icon" href="/logo.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;700&family=Unbounded:wght@500;700&display=swap" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400..800&family=Space+Grotesk:wght@700&display=swap" />
+  <link rel="stylesheet" href="/assets/app-ui.css" />
   <link rel="stylesheet" href="/assets/site.css" />
   <script type="application/ld+json">
   {
@@ -92,24 +93,45 @@
 
 <section class="story" id="session" aria-label="How a session works">
   <div class="stage" aria-hidden="true">
-    <div class="phone" id="story-phone" data-step="heat">
-      <div class="screen">
-        <img src="/logo.png" alt="" />
-        <small>Classic</small>
-        <strong id="ph-title">Heat Up</strong>
-        <div class="ph-ring">
-          <svg viewBox="0 0 200 200"><circle class="track" cx="100" cy="100" r="88"/><circle class="arc" id="ph-arc" cx="100" cy="100" r="88" pathLength="1"/></svg>
-          <b id="ph-n">30s</b>
+    <div class="phone" id="story-phone" data-step="heat" inert><div class="glass"><div class="ui">
+      <div class="status"><b>9:41</b><svg width="66" height="14" viewBox="0 0 66 14" fill="#fff"><rect x="0" y="8" width="3" height="5" rx="1"/><rect x="5" y="6" width="3" height="7" rx="1"/><rect x="10" y="3" width="3" height="10" rx="1"/><rect x="15" y="0" width="3" height="13" rx="1"/><path d="M31 10.500l2.300-2.300a3.300 3.300 0 0 0-4.600 0zM25.300 4.900l1.500 1.500a6 6 0 0 1 8.400 0l1.500-1.500a8.100 8.100 0 0 0-11.400 0z" transform="translate(0 1)"/><rect x="42.500" y="1.500" width="20" height="11" rx="3.500" fill="none" stroke="#fff" opacity=".5"/><rect x="44" y="3" width="17" height="8" rx="2"/><rect x="64" y="5" width="1.500" height="4" rx=".7" opacity=".5"/></svg></div>
+      <div class="timer-screen heat" id="ph-timer">
+        <div class="home-btn"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg></div>
+        <div class="timer-header"><img src="/assets/app-icon.png" class="header-icon" alt="" /><p class="preset-label">⚖️ Classic</p></div>
+        <div class="phase-indicator"><span class="phase-icon" id="ph-icon">🔥</span><span class="phase-text" id="ph-title">Heat Up</span></div>
+        <div class="timer-container">
+          <svg class="timer-svg" viewBox="0 0 200 200">
+            <circle cx="100" cy="100" r="90" fill="none" stroke="rgba(255,255,255,0.07)" stroke-width="9"/>
+            <circle id="ph-arc" cx="100" cy="100" r="90" fill="none" stroke-width="9" stroke-linecap="round" stroke-dasharray="565.487" transform="rotate(-90 100 100)"/>
+          </svg>
+          <div class="time-display" id="ph-n">30s</div>
         </div>
-        <div class="ph-steps"><span>30s heat</span><i></i><span>30s cool</span></div>
-        <div class="ph-clean">
-          <div class="dots"><i></i><i></i><i></i></div>
-          <svg class="swab" viewBox="0 0 120 120"><g class="swab-stick"><path d="M34 86 88 32" stroke="#e8e8e8" stroke-width="5" stroke-linecap="round"/><path d="M26 94 40 80" stroke="#fff" stroke-width="15" stroke-linecap="round"/></g><path class="shine" d="M84 66l4 11 11 4-11 4-4 11-4-11-11-4 11-4z" fill="#29b6f6"/></svg>
-          <small id="cl-n">Step 1 of 3</small>
-          <strong id="cl-t">Dry swab the banger</strong>
+        <div class="phase-steps">
+          <div class="step active" id="ph-s1"><span>🔥</span><span>30s heat</span></div>
+          <div class="step-arrow">→</div>
+          <div class="step" id="ph-s2"><span>❄️</span><span>30s cool</span></div>
         </div>
+        <div class="skip-cool-btn">❄️ Cool Down Now</div>
       </div>
-    </div>
+      <div class="done-overlay">
+        <div class="home-btn"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg></div>
+        <div class="stars-container" id="ph-stars"></div>
+        <div class="rocket-wrap"><span class="rocket-emoji">🚀</span></div>
+        <p class="liftoff-text">Time for liftoff!</p>
+        <div class="cleaning-bottom-pin"><div class="cleaning-prompt-card">
+          <p class="cleaning-prompt-title">🧹 Ready to clean your banger?</p>
+          <div class="cleaning-prompt-btns"><div class="cleaning-continue-btn">Continue</div><div class="cleaning-skip-btn">Skip</div></div>
+        </div></div>
+      </div>
+      <div class="cleaning-overlay cleaning-screen">
+        <div class="cleaning-progress-dots"><span class="cleaning-dot"></span><span class="cleaning-dot"></span><span class="cleaning-dot"></span></div>
+        <div class="cleaning-anim-wrap" id="cl-a"><span class="cleaning-step-emoji" id="cl-e">🧹</span></div>
+        <p class="cleaning-step-num" id="cl-n">Step 1 of 3</p>
+        <p class="cleaning-step-title" id="cl-t">Dry swab the banger</p>
+        <p class="cleaning-step-tip" id="cl-tip"></p>
+        <div class="cleaning-next-btn" id="cl-b">Done, Next Step →</div>
+      </div>
+    </div></div></div>
   </div>
   <div class="panel hot"><div class="panel-text">
     <svg class="big"><use href="#flame"/></svg>
@@ -119,7 +141,7 @@
   <div class="panel cold"><div class="panel-text">
     <svg class="big"><use href="#flake"/></svg>
     <h2>Let it cool</h2>
-    <p>A chime tells you to pull the flame, and cooling starts by itself. A second chime means it’s ready.</p>
+    <p>A chime tells you to pull the flame, and cooling starts by itself. The next chime means it’s time for liftoff.</p>
   </div></div>
   <div class="panel clean"><div class="panel-text">
     <svg class="big" viewBox="0 0 24 24"><path fill="currentColor" d="M12 1.500l2.600 7.900 7.900 2.600-7.900 2.600L12 22.500l-2.600-7.900L1.500 12l7.900-2.600z"/></svg>
@@ -148,13 +170,22 @@
           <p>Try one on.</p>
           <div class="swatches" id="swatches" role="group" aria-label="Themes"></div>
         </div>
-        <div class="phone mini" id="theme-phone" aria-hidden="true"><div class="screen">
-          <img src="/logo.png" alt="" />
-          <div class="start">Start</div>
-          <div class="mini-card on"><b>Classic</b><span><i class="h">30s</i><i class="c">30s</i></span></div>
-          <div class="mini-card"><b>Low &amp; Slow</b><span><i class="h">30s</i><i class="c">60s</i></span></div>
-          <div class="mini-card"><b>High Temp</b><span><i class="h">30s</i><i class="c">15s</i></span></div>
-        </div></div>
+        <div class="phone mini" id="theme-phone" inert aria-hidden="true"><div class="glass"><div class="ui">
+          <div class="status"><b>9:41</b><svg width="66" height="14" viewBox="0 0 66 14" fill="#fff"><rect x="0" y="8" width="3" height="5" rx="1"/><rect x="5" y="6" width="3" height="7" rx="1"/><rect x="10" y="3" width="3" height="10" rx="1"/><rect x="15" y="0" width="3" height="13" rx="1"/><path d="M31 10.500l2.300-2.300a3.300 3.300 0 0 0-4.600 0zM25.300 4.900l1.500 1.500a6 6 0 0 1 8.400 0l1.500-1.500a8.100 8.100 0 0 0-11.400 0z" transform="translate(0 1)"/><rect x="42.500" y="1.500" width="20" height="11" rx="3.500" fill="none" stroke="#fff" opacity=".5"/><rect x="44" y="3" width="17" height="8" rx="2"/><rect x="64" y="5" width="1.500" height="4" rx=".7" opacity=".5"/></svg></div>
+          <div class="main-screen">
+            <div class="header"><img src="/assets/app-icon.png" class="header-icon" alt="" /><div class="gear-btn"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></div></div>
+            <div class="start-section">
+              <div class="start-btn"><span class="start-text">Start</span></div>
+              <div class="selected-times"><span class="time-badge heat-badge">🔥 30s</span><span class="divider">·</span><span class="time-badge cool-badge">❄️ 30s</span></div>
+              <p class="selected-name">⚖️ Classic</p>
+            </div>
+            <div class="presets-section"><div class="section-title">Choose Your Style</div><div class="presets-list">
+              <div class="preset-card selected"><div class="preset-top"><div class="preset-info"><span class="preset-emoji">⚖️</span><div><div class="preset-name">Classic</div><div class="preset-temp">450–500°F</div></div></div><div class="preset-times"><div class="time-chip heat-chip">🔥 30s</div><div class="time-chip cool-chip">❄️ 30s</div></div></div><p class="preset-desc">The classic 30/30 rule — equal heat and cool time. A trusted balance of flavor and potency that works for most standard quartz bangers. The most popular method among dabbers.</p></div>
+              <div class="preset-card "><div class="preset-top"><div class="preset-info"><span class="preset-emoji">🌿</span><div><div class="preset-name">Low &amp; Slow</div><div class="preset-temp">350–450°F</div></div></div><div class="preset-times"><div class="time-chip heat-chip">🔥 30s</div><div class="time-chip cool-chip">❄️ 60s</div></div></div></div>
+              <div class="preset-card "><div class="preset-top"><div class="preset-info"><span class="preset-emoji">💨</span><div><div class="preset-name">High Temp</div><div class="preset-temp">550–600°F</div></div></div><div class="preset-times"><div class="time-chip heat-chip">🔥 30s</div><div class="time-chip cool-chip">❄️ 15s</div></div></div></div>
+            </div></div>
+          </div>
+        </div></div></div>
       </div>
       <div class="inc-sound">
         <h3>Sounds you’ll notice</h3>
@@ -212,8 +243,8 @@
           <h3>Buy it here</h3><p>Use an email you can open on your phone. It’s how you sign in.</p>
         </li>
         <li>
-          <div class="pic pic-add" aria-hidden="true"><div class="sheet"><span>Copy</span><span class="hit">Add to Home Screen<em>+</em></span><span>Find on Page</span></div></div>
-          <h3>Add it to your Home Screen</h3><p>In Safari, tap Share, then Add to Home Screen.</p>
+          <div class="pic pic-add" aria-hidden="true"><div class="sheet"><span>Add to Favorites</span><span class="hit">Add to Home Screen<em>+</em></span><span>Find on Page</span></div></div>
+          <h3>Add it to your Home Screen</h3><p>In Safari, tap Share, then View More, then Add to Home Screen. Share may be under the ••• button.</p>
         </li>
         <li>
           <div class="pic pic-home" aria-hidden="true"><i></i><i></i><i></i><i></i><img src="/logo.png" alt="" /><i></i></div>

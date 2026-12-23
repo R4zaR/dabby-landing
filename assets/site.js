@@ -140,26 +140,41 @@ function hero() {
 // Scrolling runs the timer on the phone
 function story() {
   const el = $('.story'), phone = $('#story-phone'), [heat, cool] = $$('.panel')
-  const title = $('#ph-title'), n = $('#ph-n'), arc = $('#ph-arc'), dots = $$('.dots i')
-  const steps = ['Dry swab the banger', 'Swab with 91% ISO alcohol', 'Final dry swab to finish']
-  let queued = false
+  const timer = $('#ph-timer'), n = $('#ph-n'), arc = $('#ph-arc'), dots = $$('.cleaning-dot')
+  // Same steps, tips and animations as the app
+  const steps = [
+    ['🧹', 'anim-swab', 'Dry swab the banger', '💡 Save the reclaim from your swab — it’s still usable!'],
+    ['💧', 'anim-drop', 'Swab with 91% ISO alcohol', '99% works even better for a deeper clean'],
+    ['✨', 'anim-sparkle', 'Final dry swab to finish', ''],
+  ]
+  const rnd = (a, b) => a + Math.random() * (b - a)
+  $('#ph-stars').innerHTML = Array.from({ length: 22 }, () => `<span class="star" style="left:${rnd(3, 95)}%;top:${rnd(3, 95)}%;font-size:${rnd(8, 24)}px;color:${Math.random() > .4 ? 'rgba(41,182,246,.85)' : 'rgba(255,255,255,.6)'};animation-duration:${rnd(1.2, 3.2)}s;animation-delay:${rnd(0, 2)}s">${'✦✧★✶·'[Math.floor(rnd(0, 5))]}</span>`).join('')
+  let queued = false, shown = -1
   const draw = () => {
     queued = false
-    const vh = innerHeight, s = scrollY - (el.getBoundingClientRect().top + scrollY)
+    const vh = innerHeight, s = -el.getBoundingClientRect().top
     if (s < -vh || s > el.offsetHeight) return
     // Each phase ends as the next colour reaches the middle of the screen
     const a = heat.offsetHeight - vh / 2, b = a + cool.offsetHeight, end = el.offsetHeight - vh
-    const step = s < a ? 'heat' : s < b ? 'cool' : 'clean'
-    phone.dataset.step = step
-    if (step === 'clean') {
-      const i = Math.min(2, Math.floor(clamp((s - b) / (end - b)) * 3))
-      dots.forEach((d, j) => d.classList.toggle('on', j <= i))
-      $('#cl-n').textContent = `Step ${i + 1} of 3`; $('#cl-t').textContent = steps[i]
+    if (s >= b) {
+      const i = Math.min(3, Math.floor((s - b) / (end - b) * 4)) - 1 // liftoff, then three steps
+      phone.dataset.step = i < 0 ? 'done' : 'clean'
+      if (i < 0 || i === shown) return
+      shown = i
+      const [emoji, anim, title, tip] = steps[i]
+      dots.forEach((d, j) => d.classList.toggle('active', j <= i))
+      $('#cl-e').textContent = emoji; $('#cl-a').className = `cleaning-anim-wrap ${anim}`
+      $('#cl-n').textContent = `Step ${i + 1} of 3`; $('#cl-t').textContent = title
+      $('#cl-tip').textContent = tip; $('#cl-tip').hidden = !tip
+      $('#cl-b').textContent = i < 2 ? 'Done, Next Step →' : 'All Done! ✨'
       return
     }
-    const left = 1 - clamp(step === 'heat' ? s / a : (s - a) / cool.offsetHeight)
-    title.textContent = step === 'heat' ? 'Heat Up' : 'Cool Down'
-    n.textContent = `${Math.ceil(left * 30)}s`; arc.style.strokeDashoffset = 1 - left
+    const hot = s < a, left = 1 - clamp(hot ? s / a : (s - a) / cool.offsetHeight)
+    phone.dataset.step = hot ? 'heat' : 'cool'
+    timer.className = `timer-screen ${hot ? 'heat' : 'cool'}`
+    $('#ph-icon').textContent = hot ? '🔥' : '❄️'; $('#ph-title').textContent = hot ? 'Heat Up' : 'Cool Down'
+    $('#ph-s1').className = `step ${hot ? 'active' : 'completed'}`; $('#ph-s2').className = `step ${hot ? '' : 'active'}`
+    n.textContent = `${Math.ceil(left * 30)}s`; arc.style.strokeDashoffset = 565.487 * (1 - left)
   }
   const ask = () => { if (!queued) { queued = true; requestAnimationFrame(draw) } }
   addEventListener('scroll', ask, { passive: true }); addEventListener('resize', ask); draw()
@@ -189,20 +204,21 @@ function styles() {
 }
 
 function themes() {
+  // Colours from the app: heat, cool, background, card, start, start edge, start glow, then this section's own background
   const list = [
-    ['Classic', '#ff5722', '#29b6f6', '#0f0f0f', '#191919', '#525252', '#262626'],
-    ['Ember', '#ff9800', '#ff5722', '#0f0a08', '#1a1208', '#b35c00', '#4a2406'],
-    ['Arctic', '#818cf8', '#38bdf8', '#0a0f1e', '#0f1628', '#4f46e5', '#1b2550'],
-    ['Terp', '#4ade80', '#86efac', '#0a1a0f', '#0f2014', '#16803d', '#11401f'],
+    ['Classic', '#ff5722', '#29b6f6', '#0f0f0f', '#191919', '#525252', '#2a2a2a', '82,82,82', '#262626'],
+    ['Ember', '#ff9800', '#ff5722', '#0f0a08', '#1a1208', '#ff9800', '#e65100', '255,152,0', '#4a2406'],
+    ['Arctic', '#818cf8', '#38bdf8', '#0a0f1e', '#0f1628', '#818cf8', '#4f46e5', '129,140,248', '#1b2550'],
+    ['Terp', '#4ade80', '#86efac', '#0a1a0f', '#0f2014', '#4ade80', '#16a34a', '74,222,128', '#11401f'],
   ]
-  const box = $('#swatches'), phone = $('#theme-phone')
+  const names = ['--heat', '--cool', '--bg', '--surface', '--start', '--start-dark', '--start-rgb']
+  const box = $('#swatches'), ui = $('#theme-phone .ui')
   box.innerHTML = list.map(([n, a, b], i) => `<button aria-pressed="${!i}"><i style="--a:${a};--b:${b}"></i>${n}</button>`).join('')
   const all = [...box.children]
   all.forEach((b, i) => { b.onclick = () => {
     all.forEach(x => x.setAttribute('aria-pressed', x === b))
-    const [, hot, cold, bg, card, start, back] = list[i]
-    Object.entries({ '--p-hot': hot, '--p-cold': cold, '--p-bg': bg, '--p-card': card, '--p-start': start }).forEach(([k, v]) => phone.style.setProperty(k, v))
-    $('.inc-theme').style.setProperty('--t-bg', back)
+    names.forEach((k, j) => ui.style.setProperty(k, list[i][j + 1]))
+    $('.inc-theme').style.setProperty('--t-bg', list[i][8])
   } })
 }
 
