@@ -1,7 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <!-- Google tag (gtag.js) -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-B50S4ZL81D"></script>
   <script>
     window.dataLayer = window.dataLayer || [];
@@ -10,602 +9,257 @@
     gtag('config', 'G-B50S4ZL81D');
   </script>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Dabby - Dab Timer App | Heat & Cool Timer for Dabs</title>
-  <meta name="description" content="Dabby is the #1 dab timer app for iOS and Android. Precision heat and cool-down timers for quartz bangers, titanium nails, and more. Get the perfect dab every time." />
-  <meta name="keywords" content="dab timer, dab app, dab timer app, dab nail timer, quartz banger timer, heat and cool timer, dab temp guide, concentrate timer, iOS dab app, Android dab app" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Dabby: dab timer for iPhone and Android</title>
+  <meta name="description" content="Dabby times your heat-up and cool-down, then tells you when to go. Presets for quartz and titanium, sound alerts, session history and a cleaning guide." />
   <link rel="canonical" href="https://getdabby.app/" />
   <meta name="google-site-verification" content="AJay1eTQDGI6Ly4GEdSTOkeONY0WVZb-eLUEnn11fgo" />
-
-  <!-- Open Graph -->
+  <meta name="theme-color" content="#0f0f0f" />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://getdabby.app/" />
-  <meta property="og:title" content="Dabby - Dab Timer App | Heat & Cool Timer for Dabs" />
-  <meta property="og:description" content="Precision heat and cool-down timers for quartz bangers, titanium nails, and more. Get the perfect dab every time." />
-  <meta property="og:image" content="https://getdabby.app/Dabby_Logo_nobg.png" />
-
-  <!-- Twitter Card -->
+  <meta property="og:title" content="Dabby: dab timer for iPhone and Android" />
+  <meta property="og:description" content="Times your heat-up and cool-down, then tells you when to go." />
+  <meta property="og:image" content="https://getdabby.app/logo.png" />
   <meta name="twitter:card" content="summary" />
-  <meta name="twitter:title" content="Dabby - Dab Timer App" />
-  <meta name="twitter:description" content="Precision heat and cool-down timers for quartz bangers, titanium nails, and more. Get the perfect dab every time." />
-  <meta name="twitter:image" content="https://getdabby.app/Dabby_Logo_nobg.png" />
-
-  <!-- Structured Data -->
+  <link rel="icon" href="/logo.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;700&family=Unbounded:wght@500;700&display=swap" />
+  <link rel="stylesheet" href="/assets/site.css" />
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@type": "SoftwareApplication",
     "name": "Dabby",
-    "operatingSystem": "iOS, Android",
+    "operatingSystem": "Android, iOS",
     "applicationCategory": "UtilitiesApplication",
-    "offers": {
-      "@type": "Offer",
-      "price": "0",
-      "priceCurrency": "USD"
-    },
-    "description": "Precision heat and cool-down timers for dab nails. Supports quartz bangers, titanium nails, and custom setups.",
-    "url": "https://getdabby.app",
-    "downloadUrl": "https://apps.apple.com/us/app/dabby-dab-timer-temp-guide/id6760371717"
+    "description": "Heat-up and cool-down timer for dabbing, with presets for quartz and titanium.",
+    "url": "https://getdabby.app/"
   }
   </script>
-  <style>
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-
-    :root {
-      --bg:        #0f0f0f;
-      --surface:   #1a1a1a;
-      --surface-2: #222222;
-      --border:    rgba(255,255,255,0.08);
-      --text:      #d4d4d4;
-      --text-muted:#9a9a9a;
-      --green:     #22c55e;
-      --green-dark:#15803d;
-      --yellow:    #facc15;
-      --orange:    #ff5722;
-    }
-
-    html { scroll-behavior: smooth; }
-
-    body {
-      background: var(--bg);
-      color: var(--text);
-      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-      line-height: 1.6;
-    }
-
-    /* ── NAV ── */
-    nav {
-      position: sticky; top: 0; z-index: 100;
-      background: rgba(15,15,15,0.92);
-      backdrop-filter: blur(12px);
-      border-bottom: 1px solid var(--border);
-      padding: 0 24px;
-      height: 60px;
-      display: flex; align-items: center; justify-content: space-between;
-    }
-    .nav-logo {
-      display: flex; align-items: center; gap: 10px;
-      font-size: 18px; font-weight: 800;
-      background: linear-gradient(135deg, var(--green-dark), var(--green));
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      background-clip: text;
-      text-decoration: none;
-    }
-    .nav-logo img { height: 36px; border-radius: 8px; }
-    .nav-links { display: flex; gap: 24px; }
-    .nav-links a {
-      color: var(--text-muted); text-decoration: none;
-      font-size: 14px; font-weight: 500;
-      transition: color 0.2s;
-    }
-    .nav-links a:hover { color: var(--text); }
-
-    /* ── HERO ── */
-    .hero {
-      text-align: center;
-      padding: 60px 24px 36px;
-      max-width: 760px;
-      margin: 0 auto;
-    }
-    .hero-badge {
-      display: inline-block;
-      background: rgba(34,197,94,0.12);
-      color: var(--green);
-      border: 1px solid rgba(34,197,94,0.25);
-      border-radius: 999px;
-      padding: 5px 14px;
-      font-size: 13px; font-weight: 600;
-      margin: 0 auto 24px;
-      letter-spacing: 0.3px;
-    }
-    .hero img {
-      width: 110px; height: 110px;
-      border-radius: 24px;
-      margin: 0 auto 28px;
-      display: block;
-      box-shadow: 0 8px 40px rgba(0,0,0,0.5);
-    }
-    .hero h1 {
-      font-size: clamp(36px, 6vw, 58px);
-      font-weight: 900;
-      line-height: 1.1;
-      letter-spacing: -1.5px;
-      margin-bottom: 20px;
-    }
-    .hero h1 span {
-      background: linear-gradient(135deg, var(--green-dark), var(--green));
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      background-clip: text;
-    }
-    .hero p {
-      font-size: 18px;
-      color: var(--text-muted);
-      max-width: 540px;
-      margin: 0 auto 36px;
-    }
-    .hero-btns {
-      display: flex; gap: 14px; justify-content: center; flex-wrap: wrap;
-    }
-    .btn {
-      display: inline-flex; align-items: center; gap: 8px;
-      padding: 13px 26px;
-      border-radius: 12px;
-      font-size: 15px; font-weight: 700;
-      text-decoration: none;
-      transition: transform 0.15s, opacity 0.15s;
-    }
-    .btn:hover { transform: translateY(-2px); opacity: 0.92; }
-    .btn-primary {
-      background: var(--green-dark);
-      color: #fff;
-    }
-    .btn-secondary {
-      background: var(--green-dark);
-      color: #fff;
-    }
-    .btn img { width: 20px; height: 20px; filter: brightness(10); }
-
-    /* ── SECTION SHARED ── */
-    section { padding: 52px 24px; }
-    #pro { padding-bottom: 20px; }
-    #waitlist { padding-top: 20px; }
-    .section-inner { max-width: 1000px; margin: 0 auto; }
-    .section-label {
-      font-size: 12px; font-weight: 700; letter-spacing: 1.5px;
-      text-transform: uppercase; color: var(--green);
-      margin-bottom: 12px;
-    }
-    .section-title {
-      font-size: clamp(28px, 4vw, 40px);
-      font-weight: 900; letter-spacing: -1px;
-      margin-bottom: 14px;
-    }
-    .section-sub {
-      font-size: 16px; color: var(--text-muted);
-      max-width: 520px; margin-bottom: 48px;
-    }
-
-    /* ── FEATURES ── */
-    #features { background: var(--surface); }
-    .features-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 20px;
-    }
-    .feature-card {
-      background: var(--bg);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 28px 24px;
-      transition: border-color 0.2s, transform 0.2s;
-    }
-    .feature-card:hover {
-      border-color: rgba(34,197,94,0.3);
-      transform: translateY(-3px);
-    }
-    .feature-icon {
-      font-size: 32px; margin-bottom: 14px;
-    }
-    .feature-card h3 {
-      font-size: 17px; font-weight: 700;
-      margin-bottom: 8px;
-    }
-    .feature-card p {
-      font-size: 14px; color: var(--text-muted); line-height: 1.6;
-    }
-
-    /* ── PRESETS ── */
-    #presets {}
-    .presets-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-      gap: 16px;
-    }
-    .preset-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 20px 18px;
-      text-align: center;
-    }
-    .preset-emoji { font-size: 28px; margin-bottom: 10px; }
-    .preset-card h3 { font-size: 15px; font-weight: 700; margin-bottom: 6px; }
-    .preset-card p { font-size: 13px; color: var(--text-muted); }
-    .preset-times {
-      display: flex; gap: 8px; justify-content: center; margin-top: 10px;
-    }
-    .badge {
-      font-size: 11px; font-weight: 700;
-      padding: 3px 8px; border-radius: 999px;
-    }
-    .badge-heat { background: rgba(255,87,34,0.15); color: #ff5722; }
-    .badge-cool { background: rgba(59,130,246,0.15); color: #60a5fa; }
-
-    /* ── PRO ── */
-    #pro { background: var(--surface); }
-    .pro-card {
-      background: linear-gradient(135deg, #0b1a10 0%, #0f172a 100%);
-      border: 1px solid rgba(34,197,94,0.35);
-      border-radius: 20px;
-      padding: 48px 40px;
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 48px;
-      align-items: center;
-    }
-    @media (max-width: 640px) {
-      .pro-card { grid-template-columns: 1fr; gap: 16px; padding: 32px 24px; }
-    }
-    .pro-badge {
-      display: inline-block;
-      background: linear-gradient(135deg, #facc15, #f59e0b);
-      color: #000;
-      font-size: 12px; font-weight: 800;
-      letter-spacing: 1px; text-transform: uppercase;
-      padding: 4px 12px; border-radius: 999px;
-      margin-bottom: 16px;
-    }
-    .pro-card h2 {
-      font-size: clamp(26px, 4vw, 36px);
-      font-weight: 900; letter-spacing: -1px;
-      margin-bottom: 12px;
-      background: linear-gradient(135deg, var(--green-dark), var(--green));
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      background-clip: text;
-    }
-    .pro-card > div > p {
-      font-size: 15px; color: var(--text-muted);
-      margin-bottom: 24px;
-    }
-    .pro-price {
-      font-size: 42px; font-weight: 900;
-      color: var(--yellow);
-      letter-spacing: -1px;
-    }
-    .pro-price span {
-      font-size: 16px; font-weight: 500;
-      color: var(--text-muted);
-    }
-    .pro-features-list {
-      list-style: none;
-      display: flex; flex-direction: column; gap: 14px;
-    }
-    .pro-features-list li {
-      display: flex; align-items: flex-start; gap: 12px;
-      font-size: 15px;
-    }
-    .pro-features-list li .check {
-      color: var(--green);
-      font-size: 18px; margin-top: 1px; flex-shrink: 0;
-    }
-    .coming-soon-tag {
-      display: inline-block;
-      background: rgba(250,204,21,0.12);
-      color: var(--yellow);
-      border: 1px solid rgba(250,204,21,0.25);
-      font-size: 11px; font-weight: 700;
-      padding: 2px 8px; border-radius: 999px;
-      margin-left: 8px; vertical-align: middle;
-    }
-
-    /* ── PLATFORMS ── */
-    #platforms { text-align: center; }
-    .platform-logos {
-      display: flex; gap: 20px; justify-content: center; flex-wrap: wrap;
-      margin-top: 36px;
-    }
-    .platform-pill {
-      display: flex; align-items: center; gap: 10px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 999px;
-      padding: 12px 22px;
-      font-size: 15px; font-weight: 600;
-    }
-    .platform-pill span { font-size: 22px; }
-
-    /* ── WAITLIST ── */
-    #waitlist {
-      background: var(--surface);
-      text-align: center;
-    }
-    .waitlist-form {
-      display: flex; gap: 12px; justify-content: center;
-      flex-wrap: wrap;
-      max-width: 480px;
-      margin: 0 auto;
-    }
-    .waitlist-form input[type="email"] {
-      flex: 1;
-      min-width: 220px;
-      padding: 13px 18px;
-      border-radius: 12px;
-      border: 1px solid var(--border);
-      background: var(--bg);
-      color: var(--text);
-      font-size: 15px;
-      outline: none;
-      transition: border-color 0.2s;
-    }
-    .waitlist-form input[type="email"]:focus {
-      border-color: var(--green);
-    }
-    .waitlist-form input[type="email"]::placeholder {
-      color: var(--text-muted);
-    }
-    .waitlist-form button {
-      padding: 13px 26px;
-      border-radius: 12px;
-      border: 1px solid rgba(34,197,94,0.35);
-      background: rgba(34,197,94,0.1);
-      color: var(--green);
-      font-size: 15px; font-weight: 600;
-      cursor: pointer;
-      transition: background 0.2s, transform 0.15s;
-    }
-    .waitlist-form button:hover {
-      background: rgba(34,197,94,0.18); transform: translateY(-2px);
-    }
-    .waitlist-note {
-      font-size: 13px;
-      color: var(--text-muted);
-      margin-top: 14px;
-    }
-
-    /* ── FOOTER ── */
-    footer {
-      border-top: 1px solid var(--border);
-      padding: 32px 24px;
-      text-align: center;
-    }
-    footer p { font-size: 13px; color: var(--text-muted); }
-    footer a { color: var(--green); text-decoration: none; }
-    footer a:hover { text-decoration: underline; }
-
-    @media (max-width: 600px) {
-      .nav-links { display: none; }
-    }
-  </style>
+  <script src="/assets/site.js" defer></script>
 </head>
 <body>
 
-  <!-- NAV -->
-  <nav>
-    <a class="nav-logo" href="#">
-      <img src="Dabby_Logo_nobg.png" alt="Dabby" />
-      Dabby — Dab Timer &amp; Temp Guide App
-    </a>
-    <div class="nav-links">
-      <a href="#features">Features</a>
-      <a href="#presets">Presets</a>
-      <a href="#pro">Pro</a>
-      <a href="/contact">Contact</a>
-    </div>
-  </nav>
+<svg width="0" height="0" class="defs" aria-hidden="true">
+  <symbol id="flame" viewBox="0 0 24 24"><path fill="currentColor" d="M12.6 1.5c.6 3.600-1 5.400-2.900 7.400C7.700 11 5.500 13 5.500 16.200 5.500 20 8.400 22.500 12 22.500s6.500-2.500 6.500-6.300c0-3-1.500-5-2.700-6.700-.3 1.500-.9 2.500-2 3.100.7-4-.1-8.300-1.200-11.100Z"/></symbol>
+  <symbol id="flake" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.900" stroke-linecap="round" stroke-linejoin="round"><path id="arm" d="M12 12V2.500M9.300 4.300 12 7l2.700-2.700"/><use href="#arm" transform="rotate(60 12 12)"/><use href="#arm" transform="rotate(120 12 12)"/><use href="#arm" transform="rotate(180 12 12)"/><use href="#arm" transform="rotate(240 12 12)"/><use href="#arm" transform="rotate(300 12 12)"/></g></symbol>
+</svg>
 
-  <!-- HERO -->
-  <div class="hero">
-    <img src="Dabby_Logo_nobg.png" alt="Dabby App Icon" />
-    <div class="hero-badge">🎉 Now live on iOS and Android!</div>
-    <h1>The Perfect Dab,<br /><span>Every Time.</span></h1>
-    <p>Dabby is the ultimate dab nail timer — with precision heat-up and cool-down presets designed for the best low-temp dab experience.</p>
-    <div class="hero-btns">
-      <a class="btn btn-primary" href="https://apps.apple.com/us/app/dabby-dab-timer-temp-guide/id6760371717" target="_blank">
-        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="white"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/></svg>
-        Download on the App Store
-      </a>
-      <a class="btn btn-secondary" href="https://play.google.com/store/apps/details?id=com.dabby.app" target="_blank">
-        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="white"><path d="M6 18c0 .55.45 1 1 1h1v3.5c0 .83.67 1.5 1.5 1.5s1.5-.67 1.5-1.5V19h2v3.5c0 .83.67 1.5 1.5 1.5s1.5-.67 1.5-1.5V19h1c.55 0 1-.45 1-1V8H6v10zM3.5 8C2.67 8 2 8.67 2 9.5v7c0 .83.67 1.5 1.5 1.5S5 17.33 5 16.5v-7C5 8.67 4.33 8 3.5 8zm17 0c-.83 0-1.5.67-1.5 1.5v7c0 .83.67 1.5 1.5 1.5s1.5-.67 1.5-1.5v-7c0-.83-.67-1.5-1.5-1.5zm-4.97-5.84l1.3-1.3c.2-.2.2-.51 0-.71-.2-.2-.51-.2-.71 0l-1.48 1.48C13.85 1.23 12.95 1 12 1c-.96 0-1.86.23-2.66.63L7.85.15c-.2-.2-.51-.2-.71 0-.2.2-.2.51 0 .71l1.31 1.31C6.97 3.26 6 5.01 6 7h12c0-1.99-.97-3.75-2.47-4.84zM10 5H9V4h1v1zm5 0h-1V4h1v1z"/></svg>
-        Download on Google Play
-      </a>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="nav">
+  <a class="brand" href="/"><img src="/logo.png" width="38" height="38" alt="" />Dabby</a>
+  <nav aria-label="Main">
+    <a href="#session">How it works</a>
+    <a href="#styles">Styles</a>
+    <a href="#included">Features</a>
+    <a href="#questions">Questions</a>
+  </nav>
+  <a class="btn small" href="#get">Get Dabby</a>
+</header>
+
+<main id="main">
+
+<section class="hero" data-phase="heat">
+  <canvas id="sparks" aria-hidden="true"></canvas>
+  <div class="hero-text">
+    <h1><span><i>Perfect timing</i></span> <span><i>for every dab.</i></span></h1>
+    <p>Dabby counts down your heat-up and cool-down, then lets you know the moment it’s ready.</p>
+    <div class="actions">
+      <a class="btn" href="#get" data-get="iphone">Get it for iPhone</a>
+      <a class="btn ghost" href="#get" data-get="android">Get it for Android</a>
+    </div>
+    <p class="note">$9.99 once on iPhone. Free with ads on Android.</p>
+  </div>
+  <div class="dial" aria-hidden="true">
+    <svg viewBox="0 0 400 400">
+      <defs>
+        <linearGradient id="hot" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffa726"/><stop offset="1" stop-color="#ff3d00"/></linearGradient>
+        <linearGradient id="cold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#81e6ff"/><stop offset="1" stop-color="#2979ff"/></linearGradient>
+      </defs>
+      <circle class="track" cx="200" cy="200" r="176"/>
+      <circle class="arc hot" cx="200" cy="200" r="176" pathLength="1"/>
+      <circle class="arc cold" cx="200" cy="200" r="176" pathLength="1"/>
+    </svg>
+    <div class="dial-in">
+      <span class="dial-icon"><svg class="i-hot"><use href="#flame"/></svg><svg class="i-cold"><use href="#flake"/></svg></span>
+      <b id="dial-n">30</b>
+      <span id="dial-l">Heat up</span>
     </div>
   </div>
+</section>
 
-
-  <!-- VIDEO -->
-  <section id="video" style="padding: 52px 24px; text-align: center;">
-    <div class="section-inner">
-      <p class="section-label">See It In Action</p>
-      <h2 class="section-title">Watch How It Works</h2>
-      <p class="section-sub" style="margin: 0 auto 36px;">See how Dabby guides you through the perfect dab from start to finish.</p>
-      <div style="max-width: 360px; margin: 0 auto; border-radius: 24px; overflow: hidden; border: 1px solid var(--border); box-shadow: 0 20px 60px rgba(0,0,0,0.5);">
-        <video id="dabby-video" controls playsinline style="width: 100%; display: block; background: #000;">
-          <source src="DabbyAPP.mp4" type="video/mp4" />
-        </video>
-        <script>
-          document.getElementById('dabby-video').volume = 0.3;
-        </script>
-      </div>
-    </div>
-  </section>
-
-  <!-- FEATURES -->
-  <section id="features">
-    <div class="section-inner">
-      <p class="section-label">Features</p>
-      <h2 class="section-title">Everything you need for the perfect dab</h2>
-      <p class="section-sub">Built for concentrate enthusiasts who take their sessions seriously.</p>
-      <div class="features-grid">
-        <div class="feature-card">
-          <div class="feature-icon">⏱️</div>
-          <h3>Precision Timer</h3>
-          <p>Separate heat-up and cool-down timers with a visual countdown ring so you never miss the sweet spot.</p>
+<section class="story" id="session" aria-label="How a session works">
+  <div class="stage" aria-hidden="true">
+    <div class="phone" id="story-phone" data-step="heat">
+      <div class="screen">
+        <img src="/logo.png" alt="" />
+        <small>Classic</small>
+        <strong id="ph-title">Heat Up</strong>
+        <div class="ph-ring">
+          <svg viewBox="0 0 200 200"><circle class="track" cx="100" cy="100" r="88"/><circle class="arc" id="ph-arc" cx="100" cy="100" r="88" pathLength="1"/></svg>
+          <b id="ph-n">30s</b>
         </div>
-        <div class="feature-card">
-          <div class="feature-icon">⚖️</div>
-          <h3>Built-in Presets</h3>
-          <p>Choose from Classic, High Temp, and more — each dialed in for the perfect dab.</p>
-        </div>
-        <div class="feature-card">
-          <div class="feature-icon">🎛️</div>
-          <h3>Custom Presets</h3>
-          <p>Set your own heat and cool times to match your exact setup — banger, insert, e-nail, or anything in between.</p>
-        </div>
-        <div class="feature-card">
-          <div class="feature-icon">🔔</div>
-          <h3>Sound Alerts</h3>
-          <p>Multiple chime options notify you when it's time to dab and when to cool down — no need to watch the screen.</p>
-        </div>
-        <div class="feature-card">
-          <div class="feature-icon">🌑</div>
-          <h3>Dark Mode UI</h3>
-          <p>Sleek, dark interface designed for low-light sessions. Easy on the eyes when the lights are dim.</p>
-        </div>
-        <div class="feature-card">
-          <div class="feature-icon">📱</div>
-          <h3>Screen Always On</h3>
-          <p>Screen stays awake during your session so you can watch the timer without touching your phone.</p>
+        <div class="ph-steps"><span>30s heat</span><i></i><span>30s cool</span></div>
+        <div class="ph-clean">
+          <div class="dots"><i></i><i></i><i></i></div>
+          <svg class="swab" viewBox="0 0 120 120"><g class="swab-stick"><path d="M34 86 88 32" stroke="#e8e8e8" stroke-width="5" stroke-linecap="round"/><path d="M26 94 40 80" stroke="#fff" stroke-width="15" stroke-linecap="round"/></g><path class="shine" d="M84 66l4 11 11 4-11 4-4 11-4-11-11-4 11-4z" fill="#29b6f6"/></svg>
+          <small id="cl-n">Step 1 of 3</small>
+          <strong id="cl-t">Dry swab the banger</strong>
         </div>
       </div>
     </div>
-  </section>
+  </div>
+  <div class="panel hot"><div class="panel-text">
+    <svg class="big"><use href="#flame"/></svg>
+    <h2>Heat it up</h2>
+    <p>Pick your style, tap Start and bring the torch in. The ring empties as the seconds go, so one glance tells you where you are.</p>
+  </div></div>
+  <div class="panel cold"><div class="panel-text">
+    <svg class="big"><use href="#flake"/></svg>
+    <h2>Let it cool</h2>
+    <p>A chime tells you to pull the flame, and cooling starts by itself. A second chime means it’s ready.</p>
+  </div></div>
+  <div class="panel clean"><div class="panel-text">
+    <svg class="big" viewBox="0 0 24 24"><path fill="currentColor" d="M12 1.500l2.600 7.900 7.900 2.600-7.900 2.600L12 22.500l-2.600-7.900L1.500 12l7.900-2.600z"/></svg>
+    <h2>Keep it clean</h2>
+    <p>Three quick steps after each session keep your quartz clear and the next one tasting right.</p>
+  </div></div>
+</section>
 
-  <!-- PRESETS -->
-  <section id="presets">
-    <div class="section-inner">
-      <p class="section-label">Presets</p>
-      <h2 class="section-title">Presets for every style</h2>
-      <p class="section-sub">Whether you prefer a classic balanced dab or a high-temp rip, Dabby has a preset ready for you.</p>
-      <div class="presets-grid">
-        <div class="preset-card">
-          <div class="preset-emoji">⚖️</div>
-          <h3>Classic</h3>
-          <p>The classic 30/30 rule — a trusted balance of flavor and potency for most standard quartz bangers.</p>
-          <div class="preset-times">
-            <span class="badge badge-heat">🔥 30s</span>
-            <span class="badge badge-cool">❄️ 30s</span>
-          </div>
-        </div>
-        <div class="preset-card">
-          <div class="preset-emoji">🌿</div>
-          <h3>Low & Slow</h3>
-          <p>Maximum terpene preservation for rich, full flavor. Ideal for beginners and flavor chasers.</p>
-          <div class="preset-times">
-            <span class="badge badge-heat">🔥 30s</span>
-            <span class="badge badge-cool">❄️ 60s</span>
-          </div>
-        </div>
-        <div class="preset-card">
-          <div class="preset-emoji">💨</div>
-          <h3>High Temp</h3>
-          <p>Short cool-down for thicker, more immediate hits and bigger clouds.</p>
-          <div class="preset-times">
-            <span class="badge badge-heat">🔥 30s</span>
-            <span class="badge badge-cool">❄️ 15s</span>
-          </div>
-        </div>
-        <div class="preset-card">
-          <div class="preset-emoji">💎</div>
-          <h3>Thick Quartz</h3>
-          <p>Longer heat-up and extended cool-down for thick-walled bangers that retain more heat.</p>
-          <div class="preset-times">
-            <span class="badge badge-heat">🔥 45s</span>
-            <span class="badge badge-cool">❄️ 75s</span>
-          </div>
-        </div>
-        <div class="preset-card">
-          <div class="preset-emoji">⚙️</div>
-          <h3>Titanium Nail</h3>
-          <p>Titanium heats rapidly and retains heat extremely well. Short cycles for an efficient, balanced hit.</p>
-          <div class="preset-times">
-            <span class="badge badge-heat">🔥 20s</span>
-            <span class="badge badge-cool">❄️ 20s</span>
-          </div>
-        </div>
-        <div class="preset-card">
-          <div class="preset-emoji">🎛️</div>
-          <h3>Custom</h3>
-          <p>Set your own heat and cool times for any setup.</p>
-          <div class="preset-times">
-            <span class="badge badge-heat">🔥 Your time</span>
-            <span class="badge badge-cool">❄️ Your time</span>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
+<section class="styles" id="styles">
+  <div class="wrap">
+    <h2>Five styles, ready to go</h2>
+    <p class="lead">Each bar shows a whole session on the same scale. Tap one to see what it’s for.</p>
+    <div class="rows" id="rows"></div>
+    <div class="axis" aria-hidden="true"><span>0</span><span>30s</span><span>60s</span><span>90s</span><span>2 min</span></div>
+    <p class="after">Running something different? Save your own times and temperatures as custom presets.</p>
+  </div>
+</section>
 
-  <!-- PRO -->
-  <section id="pro">
-    <div class="section-inner">
-      <div class="pro-card">
+<section class="included" id="included">
+  <div class="wrap">
+    <h2>Set it up your way</h2>
+    <div class="inc">
+      <div class="inc-theme">
         <div>
-          <h2>Introducing Dabby Pro</h2>
-          <p>Unlock the full Dabby experience. Try it monthly or own it forever — your choice.</p>
-          <div style="display: flex; gap: 16px; margin: 24px 0; flex-wrap: wrap;">
-            <div style="flex: 1; min-width: 130px; background: rgba(34,197,94,0.08); border: 1px solid rgba(34,197,94,0.25); border-radius: 12px; padding: 16px 20px; text-align: center;">
-              <div style="font-size: 12px; color: var(--text-muted); margin-bottom: 2px; text-transform: uppercase; letter-spacing: 0.5px;">Monthly</div>
-              <div class="pro-price" style="margin: 0; line-height: 1;">$2.99</div>
-              <div style="font-size: 13px; color: var(--text-muted); margin-top: 2px;">/ month</div>
-            </div>
-            <div style="flex: 1; min-width: 130px; background: rgba(34,197,94,0.08); border: 1px solid rgba(34,197,94,0.25); border-radius: 12px; padding: 16px 20px; text-align: center;">
-              <div style="font-size: 12px; color: var(--text-muted); margin-bottom: 2px; text-transform: uppercase; letter-spacing: 0.5px;">Lifetime</div>
-              <div class="pro-price" style="margin: 0; line-height: 1;">$9.99</div>
-              <div style="font-size: 13px; color: var(--text-muted); margin-top: 2px;">one-time</div>
-            </div>
-          </div>
-          <p style="font-size: 13px; color: var(--text-muted); font-style: italic; line-height: 1.6; margin-bottom: 0;">One dev. Zero funding. Built out of pure passion — every purchase goes directly to the person who built it. Thank you. 🙏</p>
+          <h3>Four themes</h3>
+          <p>Try one on.</p>
+          <div class="swatches" id="swatches" role="group" aria-label="Themes"></div>
         </div>
-        <ul class="pro-features-list">
-          <li>
-            <span class="check">✓</span>
-            <span><strong>Ad-Free Experience</strong> — Remove all ads permanently</span>
-          </li>
-          <li>
-            <span class="check">✓</span>
-            <span><strong>Unlimited Custom Presets</strong> — Save as many setups as you want</span>
-          </li>
-          <li>
-            <span class="check">✓</span>
-            <span><strong>Custom Themes</strong> — Personalize the app's look and feel</span>
-          </li>
-          <li>
-            <span class="check">✓</span>
-            <span><strong>Session History & Stats</strong> — Track your dab sessions over time</span>
-          </li>
-          <li>
-            <span class="check">✓</span>
-            <span><strong>Banger Cleaning Guide</strong> — Step-by-step cleaning walkthrough after every session</span>
-          </li>
-          <li>
-            <span class="check" style="color: var(--text-muted);">✨</span>
-            <span style="color: var(--text-muted); font-style: italic;">More exclusive Pro features on the way — stay tuned.</span>
-          </li>
-        </ul>
+        <div class="phone mini" id="theme-phone" aria-hidden="true"><div class="screen">
+          <img src="/logo.png" alt="" />
+          <div class="start">Start</div>
+          <div class="mini-card on"><b>Classic</b><span><i class="h">30s</i><i class="c">30s</i></span></div>
+          <div class="mini-card"><b>Low &amp; Slow</b><span><i class="h">30s</i><i class="c">60s</i></span></div>
+          <div class="mini-card"><b>High Temp</b><span><i class="h">30s</i><i class="c">15s</i></span></div>
+        </div></div>
+      </div>
+      <div class="inc-sound">
+        <h3>Sounds you’ll notice</h3>
+        <p>Tap to hear them. You can choose a different one for each phase.</p>
+        <div class="chimes" id="chimes"></div>
+      </div>
+      <div class="inc-list">
+        <h3>And the rest</h3>
+        <dl>
+          <div><dt>Session history</dt><dd>Total sessions, time and your favorite style.</dd></div>
+          <div><dt>Temperature guide</dt><dd>A suggested range for every style.</dd></div>
+          <div><dt>Custom presets</dt><dd>As many as you have setups.</dd></div>
+        </dl>
+        <p class="fine">Included on iPhone. On Android, some of these are part of Dabby Pro.</p>
       </div>
     </div>
-  </section>
+  </div>
+</section>
 
-  <!-- FOOTER -->
-  <footer>
-    <p>© 2025 Dabby. All rights reserved. &nbsp;·&nbsp;
-      <a href="/contact">Contact</a> &nbsp;·&nbsp;
-      <a href="https://getdabby.app/privacy/">Privacy Policy</a>
-    </p>
-  </footer>
+<section class="film">
+  <div class="wrap film-in">
+    <div>
+      <h2>See it in a real session</h2>
+      <p class="lead">A quick look, start to finish.</p>
+    </div>
+    <video id="film" controls playsinline preload="none" poster="/assets/film.jpg" width="720" height="1280"><source src="/assets/film.mp4" type="video/mp4" /></video>
+  </div>
+</section>
 
+<section class="get" id="get">
+  <div class="wrap">
+    <h2>Get Dabby</h2>
+    <div class="tabs" role="tablist" aria-label="Your phone">
+      <button role="tab" id="t-iphone" aria-controls="p-iphone" aria-selected="true">iPhone</button>
+      <button role="tab" id="t-android" aria-controls="p-android" aria-selected="false" tabindex="-1">Android</button>
+      <i></i>
+    </div>
+
+    <div class="plan" id="p-iphone" role="tabpanel" aria-labelledby="t-iphone">
+      <div class="offer">
+        <p class="price">$9.99</p>
+        <p class="once">One payment. No subscription, no ads, every feature.</p>
+        <ul>
+          <li>Use it on up to <b>3 devices</b></li>
+          <li><b>3-day</b> refund policy</li>
+          <li>Installs from Safari, not the App Store</li>
+        </ul>
+        <a class="btn wide" id="buy" href="/contact/">Buy for iPhone</a>
+        <p class="note" id="buy-note">Secure payment by Stripe. By buying you agree to the <a href="/terms/">terms</a>.</p>
+        <a class="owned" id="owned" href="/contact/">I already bought it</a>
+      </div>
+      <ol class="how">
+        <li>
+          <div class="pic pic-pay" aria-hidden="true"><div class="card"><i></i><b></b></div><svg viewBox="0 0 40 40"><path d="M10 21l7 7 14-16"/></svg></div>
+          <h3>Buy it here</h3><p>Use an email you can open on your phone. It’s how you sign in.</p>
+        </li>
+        <li>
+          <div class="pic pic-add" aria-hidden="true"><div class="sheet"><span>Copy</span><span class="hit">Add to Home Screen<em>+</em></span><span>Find on Page</span></div></div>
+          <h3>Add it to your Home Screen</h3><p>In Safari, tap Share, then Add to Home Screen.</p>
+        </li>
+        <li>
+          <div class="pic pic-home" aria-hidden="true"><i></i><i></i><i></i><i></i><img src="/logo.png" alt="" /><i></i></div>
+          <h3>Open it and sign in</h3><p>We email you a 6-digit code. Enter it once and you’re set.</p>
+        </li>
+      </ol>
+    </div>
+
+    <div class="plan" id="p-android" role="tabpanel" aria-labelledby="t-android" hidden>
+      <div class="offer">
+        <p class="price">Free</p>
+        <p class="once">Free with ads on Google Play. Upgrade inside the app whenever you like.</p>
+        <ul>
+          <li>Pro is <b>$2.99 a month</b> or <b>$9.99 once</b></li>
+          <li>Pro removes ads</li>
+          <li>Pro adds themes, history, the cleaning guide and unlimited custom presets</li>
+        </ul>
+        <a class="btn wide" href="https://play.google.com/store/apps/details?id=com.dabby.app">Get it on Google Play</a>
+      </div>
+      <div class="droid" aria-hidden="true"><div class="orbit"><svg><use href="#flame"/></svg><svg><use href="#flake"/></svg></div><img src="/logo.png" alt="" /></div>
+    </div>
+  </div>
+</section>
+
+<section class="questions" id="questions">
+  <div class="wrap q-in">
+    <h2>Questions</h2>
+    <div>
+      <details><summary>Why isn’t the iPhone version in the App Store?</summary><p>Dabby for iPhone is a web app. You add it from Safari, and it opens full screen from your Home Screen like any other app.</p></details>
+      <details><summary>What happens if I switch apps during a session?</summary><p>The timer stays correct, so you’ll see the right time when you come back. iPhones don’t let web apps play sound in the background, so keep Dabby open if you want to hear the chimes.</p></details>
+      <details><summary>Does it work without internet?</summary><p>Yes, once you’ve signed in. It needs to go online about once every 30 days to check your purchase.</p></details>
+      <details><summary>What if I get a new phone?</summary><p>Open Dabby on the new phone and sign in with the same email. If you’re already on 3 devices, you can sign one out right there.</p></details>
+      <details><summary>How do refunds work?</summary><p>Email <a href="mailto:razapps.support@gmail.com">razapps.support@gmail.com</a> within 3 days of buying on iPhone, using the email you paid with. For Android, refunds go through Google Play.</p></details>
+      <details><summary>I bought the old App Store version. What now?</summary><p>Try downloading it again from your App Store purchases, then tap Restore Purchase in settings. If that doesn’t work, <a href="/contact/">contact us</a>.</p></details>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <a class="brand" href="/"><img src="/logo.png" width="38" height="38" alt="" />Dabby</a>
+    <p>Made by one developer. For adults only. Dabby is a timer; we don’t sell cannabis or equipment.</p>
+    <nav aria-label="Footer"><a href="/contact/">Contact</a><a href="/terms/">Terms</a><a href="/privacy/">Privacy</a></nav>
+  </div>
+</footer>
 </body>
 </html>
