@@ -11,14 +11,14 @@
   </script>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-  <title>Dabby: dab timer for iPhone and Android</title>
+  <title>Dabby: dab timer for iPhone, web and Android</title>
   <meta name="description" content="Dabby times your heat-up and cool-down, then tells you when to go. Presets for quartz and titanium, sound alerts, session history and a cleaning guide." />
   <link rel="canonical" href="https://getdabby.app/" />
   <meta name="google-site-verification" content="AJay1eTQDGI6Ly4GEdSTOkeONY0WVZb-eLUEnn11fgo" />
   <meta name="theme-color" content="#0f0f0f" />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://getdabby.app/" />
-  <meta property="og:title" content="Dabby: dab timer for iPhone and Android" />
+  <meta property="og:title" content="Dabby: dab timer for iPhone, web and Android" />
   <meta property="og:description" content="Times your heat-up and cool-down, then tells you when to go." />
   <meta property="og:image" content="https://getdabby.app/logo.png" />
   <meta name="twitter:card" content="summary" />
@@ -26,20 +26,20 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400..800&family=Space+Grotesk:wght@700&display=swap" />
-  <link rel="stylesheet" href="/assets/app-ui.css?v=3" />
-  <link rel="stylesheet" href="/assets/site.css?v=3" />
+  <link rel="stylesheet" href="/assets/app-ui.css?v=4" />
+  <link rel="stylesheet" href="/assets/site.css?v=4" />
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@type": "SoftwareApplication",
     "name": "Dabby",
-    "operatingSystem": "Android, iOS",
+    "operatingSystem": "Android, iOS, Web",
     "applicationCategory": "UtilitiesApplication",
     "description": "Heat-up and cool-down timer for dabbing, with presets for quartz and titanium.",
     "url": "https://getdabby.app/"
   }
   </script>
-  <script src="/assets/site.js?v=3" defer></script>
+  <script src="/assets/site.js?v=4" defer></script>
 </head>
 <body>
 
@@ -69,10 +69,10 @@
     <h1><span><i>Perfect timing</i></span> <span><i>for every dab.</i></span></h1>
     <p>Dabby counts down your heat-up and cool-down, then lets you know the moment it’s ready.</p>
     <div class="actions">
-      <a class="btn" href="#get" data-get="iphone">Get it for iPhone</a>
-      <a class="btn ghost" href="#get" data-get="android">Get it for Android</a>
+      <a class="btn" href="#get" data-get="iphone">For iPhone &amp; web</a>
+      <a class="btn ghost" href="#get" data-get="android">For Android</a>
     </div>
-    <p class="note">$9.99 once on iPhone. Free with ads on Android.</p>
+    <p class="note">$9.99 once for iPhone and web. Free with ads on Android.</p>
   </div>
   <div class="dial" aria-hidden="true">
     <svg viewBox="0 0 400 400">
@@ -200,7 +200,7 @@
           <div><dt>Temperature guide</dt><dd>A suggested range for every style.</dd></div>
           <div><dt>Custom presets</dt><dd>As many as you have setups.</dd></div>
         </dl>
-        <p class="fine">Included on iPhone. On Android, some of these are part of Dabby Pro.</p>
+        <p class="fine">Included on iPhone and web. On Android, some of these are part of Dabby Pro.</p>
       </div>
     </div>
   </div>
@@ -219,8 +219,8 @@
 <section class="get" id="get">
   <div class="wrap">
     <h2>Get Dabby</h2>
-    <div class="tabs" role="tablist" aria-label="Your phone">
-      <button role="tab" id="t-iphone" aria-controls="p-iphone" aria-selected="true">iPhone</button>
+    <div class="tabs" role="tablist" aria-label="Where you’ll use it">
+      <button role="tab" id="t-iphone" aria-controls="p-iphone" aria-selected="true">iPhone &amp; web</button>
       <button role="tab" id="t-android" aria-controls="p-android" aria-selected="false" tabindex="-1">Android</button>
       <i></i>
     </div>
@@ -230,28 +230,29 @@
         <p class="price">$9.99</p>
         <p class="once">One payment. No subscription, no ads, every feature.</p>
         <ul>
+          <li>Works on iPhone, iPad and computers</li>
           <li>Use it on up to <b>3 devices</b></li>
           <li><b>3-day</b> refund policy</li>
-          <li>Installs from Safari, not the App Store</li>
+          <li>Runs in your browser, no App Store needed</li>
         </ul>
         <form id="waitlist" hidden>
-          <label for="wl-email">iPhone sales open soon. Want an email when they do?</label>
+          <label for="wl-email">Sales open soon. Want an email when they do?</label>
           <input id="wl-email" name="email" type="email" autocomplete="email" placeholder="you@example.com" required maxlength="254" />
           <button class="btn wide">Email me when it’s ready</button>
           <p class="note" id="wl-note" role="status">We’ll only use it for this. <a href="/privacy/">Privacy</a></p>
         </form>
-        <a class="btn wide" id="buy" href="/contact/">Buy for iPhone</a>
+        <a class="btn wide" id="buy" href="/contact/">Buy Dabby</a>
         <p class="note" id="buy-note">Secure payment by Stripe. By buying you agree to the <a href="/terms/">terms</a>.</p>
         <a class="owned" id="owned" href="/contact/">I already bought it</a>
       </div>
       <ol class="how">
         <li>
           <div class="pic pic-pay" aria-hidden="true"><div class="card"><i></i><b></b></div><svg viewBox="0 0 40 40"><path d="M10 21l7 7 14-16"/></svg></div>
-          <h3>Buy it here</h3><p>Use an email you can open on your phone. It’s how you sign in.</p>
+          <h3>Buy it here</h3><p>Use an email you can open on any device you’ll use. It’s how you sign in.</p>
         </li>
         <li>
           <div class="pic pic-add" aria-hidden="true"><div class="sheet"><span>Add to Favorites</span><span class="hit">Add to Home Screen<em>+</em></span><span>Find on Page</span></div></div>
-          <h3>Add it to your Home Screen</h3><p>In Safari, open Share, then tap View More and Add to Home Screen. <a href="#questions">See every step</a></p>
+          <h3>On iPhone, add it to your Home Screen</h3><p>In Safari, open Share, then tap View More and Add to Home Screen. <a href="#questions">See every step</a>. On a computer, skip this.</p>
         </li>
         <li>
           <div class="pic pic-home" aria-hidden="true"><i></i><i></i><i></i><i></i><img src="/logo.png" alt="" /><i></i></div>
@@ -291,11 +292,12 @@
           <li>Open Dabby from your Home Screen and sign in there.</li>
         </ol>
       </details>
-      <details><summary>Why isn’t the iPhone version in the App Store?</summary><p>Dabby for iPhone is a web app. You add it from Safari, and it opens full screen from your Home Screen like any other app.</p></details>
+      <details><summary>Can I use Dabby on my computer?</summary><p>Yes. Open Dabby in your browser and sign in with the email you used to buy it. There’s nothing to install, and your computer counts as one of your 3 devices. Presets and session history are saved on each device, so they don’t carry over from your phone.</p></details>
+      <details><summary>Why isn’t the iPhone version in the App Store?</summary><p>Dabby for iPhone is a web app, so it runs in your browser. You add it from Safari, and it opens full screen from your Home Screen like any other app.</p></details>
       <details><summary>What happens if I switch apps during a session?</summary><p>The timer stays correct, so you’ll see the right time when you come back. iPhones don’t let web apps play sound in the background, so keep Dabby open if you want to hear the chimes.</p></details>
       <details><summary>Does it work without internet?</summary><p>Yes, once you’ve signed in. It needs to go online about once every 30 days to check your purchase.</p></details>
-      <details><summary>What if I get a new phone?</summary><p>Open Dabby on the new phone and sign in with the same email. If you’re already on 3 devices, you can sign one out right there.</p></details>
-      <details><summary>How do refunds work?</summary><p>Email <a href="mailto:razapps.support@gmail.com">razapps.support@gmail.com</a> within 3 days of buying on iPhone, using the email you paid with. For Android, refunds go through Google Play.</p></details>
+      <details><summary>What if I get a new phone or computer?</summary><p>Open Dabby on the new device and sign in with the same email. If you’re already on 3 devices, you can sign one out right there.</p></details>
+      <details><summary>How do refunds work?</summary><p>Email <a href="mailto:razapps.support@gmail.com">razapps.support@gmail.com</a> within 3 days of buying the iPhone and web version, using the email you paid with. For Android, refunds go through Google Play.</p></details>
       <details><summary>I bought the old App Store version. What now?</summary><p>Try downloading it again from your App Store purchases, then tap Restore Purchase in settings. If that doesn’t work, <a href="/contact/">contact us</a>.</p></details>
     </div>
   </div>

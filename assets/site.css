@@ -201,3 +201,4 @@ footer{border-top:1px solid var(--line);padding-block:36px calc(36px + env(safe-
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}.js .rise,.js .rows:not(.in) .bar i{transform:none}.pic-pay svg{display:none}}
 @media(min-width:821px) and (max-width:1060px){.stage .phone{--k:.68;margin-left:58%}.phone.mini{--k:.62}}
 @media(min-width:901px) and (max-width:1180px){.phone.mini{--k:.56}}
+@media (max-width:350px){.actions{display:grid;grid-template-columns:1fr}}
