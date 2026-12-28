@@ -145,8 +145,7 @@ h1 span+span i{animation-delay:.12s}
 @media(max-width:760px){.film-in{grid-template-columns:minmax(0,1fr);gap:32px}}
 
 /* Get */
-.get{--rust:#a8431f;background:var(--rust);color:#fff;padding-block:clamp(80px,10vw,130px)}
-.get h2{color:#000}
+.get{background:var(--hot);color:var(--char);padding-block:clamp(80px,10vw,130px)}
 .tabs{position:relative;display:grid;grid-template-columns:1fr 1fr;width:min(100%,320px);margin:28px 0 24px;padding:5px;border-radius:30px;background:var(--char)}
 .tabs button{position:relative;z-index:1;min-height:48px;border:0;background:none;color:#fff;font:inherit;font-weight:700;cursor:pointer;transition:color .3s}
 .tabs i{position:absolute;inset:5px 50% 5px 5px;border-radius:25px;background:#fff;transition:transform .5s var(--ease)}
@@ -179,7 +178,7 @@ h1 span+span i{animation-delay:.12s}
 .pic-home{display:grid;grid-template-columns:repeat(3,44px);gap:14px;place-content:center}.pic-home i,.pic-home img{width:44px;height:44px;border-radius:11px;background:#5b2a18}.pic-home img{animation:drop 4s var(--ease) infinite}
 @keyframes drop{0%,10%{transform:scale(0)}28%{transform:scale(1.250)}38%,92%{transform:none}100%{transform:scale(0)}}
 .droid{position:relative;display:grid;place-content:center;min-height:320px}.droid img{width:min(240px,50vw);border-radius:54px}
-.orbit{position:absolute;inset:0;margin:auto;width:min(400px,80vw);aspect-ratio:1;border:3px solid var(--char);border-radius:50%;animation:spin 16s linear infinite}.orbit svg{position:absolute;width:52px;height:52px;left:calc(50% - 26px);top:-27px;background:var(--rust)}.orbit svg+svg{top:auto;bottom:-27px}@keyframes spin{to{transform:rotate(1turn)}}
+.orbit{position:absolute;inset:0;margin:auto;width:min(400px,80vw);aspect-ratio:1;border:3px solid var(--char);border-radius:50%;animation:spin 16s linear infinite}.orbit svg{position:absolute;width:52px;height:52px;left:calc(50% - 26px);top:-27px;background:var(--hot)}.orbit svg+svg{top:auto;bottom:-27px}@keyframes spin{to{transform:rotate(1turn)}}
 @media(max-width:900px){.plan{grid-template-columns:minmax(0,1fr)}.how{gap:28px}.droid{min-height:86vw}}
 @media(max-width:480px){.how li{grid-template-columns:minmax(0,1fr)}.how h3{margin-top:14px}.pic{width:200px}}
 
