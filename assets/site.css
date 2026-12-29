@@ -163,7 +163,9 @@ h1 span+span i{animation-delay:.12s}
 #waitlist input::placeholder{color:#a3a3a3}
 #waitlist button{border:0;font-family:inherit;font-size:inherit;cursor:pointer}#waitlist button:disabled{opacity:.6}
 #waitlist.joined label,#waitlist.joined input,#waitlist.joined button{display:none}#waitlist.joined .note{font-size:19px;font-weight:700;color:#fff}
-.offer .note{margin-top:14px}.owned{display:inline-block;padding:12px 0;font-weight:700}
+.offer .note{margin-top:14px}
+#wl-hint{font-size:16px}#wl-open{padding:12px 0;margin:-12px 0;border:0;background:none;color:#fff;font:inherit;font-weight:700;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.owned{display:inline-block;padding:12px 0;font-weight:700}
 .how{list-style:none;padding:0;display:grid;gap:16px;align-content:space-between}
 .how li{display:grid;grid-template-columns:200px minmax(0,1fr);column-gap:26px;align-content:center;align-items:end}
 .how h3{font:700 clamp(20px,1.900vw,26px)/1.200 var(--display);letter-spacing:-.03em}.how p{align-self:start;margin-top:6px;font-weight:500}

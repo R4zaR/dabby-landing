@@ -47,6 +47,12 @@ function buying() {
   } else {
     buy.hidden = owned.hidden = $('#buy-note').hidden = true
     waitlist(live ? 'https://dabby-app.pages.dev' : app)
+    $('#wl-hint').hidden = false
+    $('#wl-open').onclick = () => {
+      pick('iphone')
+      $('#waitlist').scrollIntoView({ block: 'center', behavior: still ? 'auto' : 'smooth' })
+      $('#wl-email').focus({ preventScroll: true })
+    }
   }
 
   const tabs = $$('.tabs button')
