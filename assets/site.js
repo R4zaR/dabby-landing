@@ -1,5 +1,5 @@
 {
-// Turn on once Stripe has approved Dabby and app.getdabby.app is live
+// Turn on once PayPal is set up with live keys and app.getdabby.app is live
 const IPHONE_ON_SALE = false
 
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)]
